@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentEasy — Find Your Perfect Rental Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="nav">
+    <div class="logo">Rent<span>Easy</span></div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#listings">Listings</a>
+      <a href="#features">Why Us</a>
+      <a href="#footer">Contact</a>
+      <button class="btn-primary" onclick="openModal(null,'list')">List Property</button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <h1>Find your perfect rental home</h1>
+    <p>Browse thousands of verified homes across India — apartments, villas, and studios</p>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="City, locality or landmark..." />
+      <select id="filterType">
+        <option value="">All types</option>
+        <option value="apartment">Apartment</option>
+        <option value="villa">Villa</option>
+        <option value="studio">Studio</option>
+        <option value="penthouse">Penthouse</option>
+      </select>
+      <select id="filterBhk">
+        <option value="">Any BHK</option>
+        <option value="1 BHK">1 BHK</option>
+        <option value="2 BHK">2 BHK</option>
+        <option value="3 BHK">3 BHK</option>
+        <option value="4+ BHK">4+ BHK</option>
+        <option value="Studio">Studio</option>
+      </select>
+      <button onclick="applySearch()">Search</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">3,240</div>
+        <div class="stat-label">Active listings</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">48</div>
+        <div class="stat-label">Cities covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Verified homes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Happy tenants</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LISTINGS ========== -->
+  <section class="section" id="listings">
+    <div class="section-header">
+      <h2>Featured listings</h2>
+      <a href="#listings" onclick="resetFilters()">View all</a>
+    </div>
+
+    <div class="filters" id="filterBtns">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="apartment">Apartment</button>
+      <button class="filter-btn" data-filter="villa">Villa</button>
+      <button class="filter-btn" data-filter="studio">Studio</button>
+      <button class="filter-btn" data-filter="penthouse">Penthouse</button>
+      <button class="filter-btn" data-filter="furnished">Fully Furnished</button>
+    </div>
+
+    <div class="grid" id="listingsGrid"></div>
+  </section>
+
+  <!-- ========== WHY US ========== -->
+  <section class="features" id="features">
+    <div class="features-inner">
+      <h2>Why choose RentEasy?</h2>
+      <p class="features-sub">Trusted by thousands of tenants and landlords across India</p>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">&#10003;</div>
+          <div class="feat-title">Verified listings</div>
+          <div class="feat-desc">Every property is verified before it goes live on our platform</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#9742;</div>
+          <div class="feat-title">Direct contact</div>
+          <div class="feat-desc">Connect directly with landlords — no middlemen or broker fees</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128274;</div>
+          <div class="feat-title">Secure payments</div>
+          <div class="feat-desc">Safe token and deposit transactions handled online</div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128205;</div>
+          <div class="feat-title">Locality insights</div>
+          <div class="feat-desc">Schools, hospitals, and transit options nearby each listing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>RentEasy</h4>
+        <a href="#">About us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>For tenants</h4>
+        <a href="#">Search homes</a>
+        <a href="#">Rental guide</a>
+        <a href="#">Tenant rights</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h4>For landlords</h4>
+        <a href="#" onclick="openModal(null,'list')">List property</a>
+        <a href="#">Pricing</a>
+        <a href="#">Landlord tips</a>
+      </div>
+      <div class="footer-col">
+        <h4>Top cities</h4>
+        <a href="#">Mumbai</a>
+        <a href="#">Delhi</a>
+        <a href="#">Bengaluru</a>
+        <a href="#">Indore</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 RentEasy &nbsp;&middot;&nbsp;
+      <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp;
+      <a href="#">Terms of Service</a>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Contact landlord</h3>
+        <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
